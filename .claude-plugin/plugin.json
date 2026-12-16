@@ -1,5 +1,6 @@
 {
   "name": "agent-chat-manager",
   "version": "0.1.0",
-  "description": "One manager chat per project that starts, follows and reports on task chats, plus a sick leave and vacation skill."
+  "description": "One manager chat per project that starts, follows and reports on task chats, plus a sick leave and vacation skill.",
+  "license": "MIT"
 }

@@ -30,4 +30,8 @@ reads Markdown files. What works where and what was tested: [docs/agents.md](doc
 
 Your data (profile, registry, absence steps) stays on your computer in `.agent-manager/`, never in this repository.
 
-Scheduled briefs, audits and time tracking are a separate repository, `agent-scheduled-tasks`.
+Scheduled briefs, audits and time tracking are a separate repository, [agent-scheduled-tasks](https://github.com/YuriiTseplitskyi/agent-scheduled-tasks).
+
+## Licence
+
+[MIT](LICENSE)
