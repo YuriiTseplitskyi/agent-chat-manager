@@ -1,2 +1,2 @@
-Task,ID,Kind,Status,Summary,Needs my decision,Question for me,Blocker,Chat,Created,Updated
-Example: export report as CSV,APP-1,APP,Backlog,One line on what this gives the user,No,,,,2026-01-01,2026-01-01
+Task,ID,Project,Kind,Status,Summary,Needs my decision,Question for me,Blocker,Chat,Created,Updated
+Example: export report as CSV,APP-1,Example app,APP,Backlog,One line on what this gives the user,No,,,,2026-01-01,2026-01-01

@@ -1,6 +1,6 @@
 ---
 name: chat-manager
-description: Run one manager chat per project. It starts task chats with a full brief, follows them, relays results and questions without loss, and keeps the task board. Use when the user, in a manager chat, asks for the status of everything, what is waiting on them, to start, continue or check a task, to record a new task or idea, to close a task, or to set up a manager for a project. Not for doing the task work itself inside a task chat.
+description: Run one manager chat per project. It starts task chats with a full brief, follows them, relays results and questions without loss, and keeps the task board. Use when the user, in a manager chat, asks for the status of everything, what is waiting on them, to start, continue or check a task, to record a new task or idea, to close a task, to set up a manager for a project, to add a project, or to set up projects, tasks and knowledge pages in Notion. Not for doing the task work itself inside a task chat.
 ---
 
 # Chat manager
@@ -23,10 +23,13 @@ user <-> manager chat --brief--> task chat (one per task)
    [templates/registry.md](templates/registry.md) to `<data>/<prefix>-chats.md`.
    `<data>` is `.agent-manager/` in the project folder. If that folder is a git repository, add
    `.agent-manager/` to `.gitignore` first.
-3. Create the board: [references/task-board.md](references/task-board.md).
+3. Create the board: [references/task-board.md](references/task-board.md). In Notion, set up the projects page, the board, the knowledge
+   base and the project's start page together: [references/notion.md](references/notion.md).
 4. Find out which chat tools this agent has (start, list, read, message) and write the result into the
    profile. For each missing one, use the fallback in "Tools" below.
 5. Tell the user what is set up and what runs on a fallback.
+
+"Add a project: <name>" later: [references/notion.md](references/notion.md), "Add a project"; without Notion, the steps above.
 
 At the start of every later session, and after a context summary or compaction, read this file, the profile and
 the registry before acting. A summary keeps only part of the routine.
@@ -67,7 +70,7 @@ the same files. Say in one line where the work went.
 
 1. The task exists on the board first. Create it if the user only said it aloud, and tell them its ID.
 2. Write the brief from [templates/brief.md](templates/brief.md). It must stand on its own: the new chat knows nothing else.
-3. Title the chat `<ID> <task title>`, exactly as on the board. One task, one chat, one name.
+3. Title the chat `<ID> <task title>`, exactly as on the board. One task, one chat, one name. A chat that moves on to another task is renamed.
 4. Choose model and effort once, at the start; switching the model later re-reads the whole context.
 
    | Work | Model | Effort |
@@ -144,7 +147,7 @@ Task chats never close tasks. The manager closes one only after the user says it
 
 1. Keep the original description; append `Result`: what was done, key numbers, what was left out, links.
 2. Set Done. Move the chat to Inactive. Run `clear` for its ID.
-3. Move facts that outlive the task to the project's knowledge pages.
+3. Move facts that outlive the task, and decisions with their reasons, to the project's knowledge pages.
 
 An idea "for later" goes to the board as an idea, not started. A bug found on the way is recorded at once with steps
 to reproduce, not fixed silently.
@@ -159,11 +162,13 @@ progress, not twice, not as a reply to a message the user just wrote. Use the ch
 
 | What | Where |
 |---|---|
-| Task state, results, questions | board |
+| Task state, questions | board |
+| Runs, results and notes of one task | that task's page: body and comments |
 | Which chat does what | registry |
-| Rules for this project | profile |
+| Rules for this project | the manager's: profile; every chat's: the project's instruction file |
 | Rules for any manager | this skill |
-| Lasting project facts and decisions | knowledge pages |
+| Facts that outlive the task, why something was decided | knowledge pages ([references/notion.md](references/notion.md)) |
+| Links and files of the project | its start page; data stays where it is |
 | Passwords, tokens, cookies | nowhere here |
 
 Optional automatic checks that enforce these rules: [references/guards.md](references/guards.md).

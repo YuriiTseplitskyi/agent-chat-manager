@@ -19,6 +19,18 @@ you <-> manager chat <-> task chats
 Templates: [task brief](skills/chat-manager/templates/brief.md), [project profile](skills/chat-manager/templates/profile.md),
 [chat registry](skills/chat-manager/templates/registry.md), [task board](skills/chat-manager/references/task-board.md).
 
+## In Notion
+
+```
+Projects
+├── Tasks          one board: status, what waits for you, which chat does it
+├── Knowledge      facts, decisions and their reasons, handoffs, links
+└── <Project>: Start here     key links, its open tasks, its knowledge
+```
+
+After the setup below, the agent builds it in an empty account and adds a project on one sentence ("Add a project: garden planner"):
+[how it is set up and used](skills/chat-manager/references/notion.md). Notion is optional; a local file works as the board.
+
 ## Connect it
 
 Give your agent the link to this repository and say:

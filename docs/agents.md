@@ -37,8 +37,11 @@ and enterprise access remains.
 
 Windows 11, Python 3.14, one run each; files and answers were read after each run. Claude Code ran without the user's global
 instructions, connectors and memory. Codex ran with the user's normal configuration. `mailbox.py` has its own tests (`tests/`).
+These runs were made before the Notion setup and the board rules around it were added.
 
-**Not tested:** Gemini CLI, Antigravity CLI, Cursor, Grok Build; macOS and Linux; creating the Notion database from the schema or the CSV; the
+**Not tested:** Gemini CLI, Antigravity CLI, Cursor, Grok Build; macOS and Linux; everything in
+[references/notion.md](../skills/chat-manager/references/notion.md) (the databases from the schemas or the CSV, the views, the start page, adding a
+project). It was written from the Notion MCP server's tool descriptions and view syntax page, read 2026-12-16. Also not tested: the
 background watcher inside an agent; hooks; real mail, calendar or HR steps of `absence`.
 
 ## Sources

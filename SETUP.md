@@ -26,11 +26,13 @@ You were given the link to this repository and asked to set it up.
 5. **Tell the user** what was copied and where, that a new session may be needed to see the skills, and how to start:
    - "Set up a manager for this project": `chat-manager`, part "First use".
    - "Set up my sick leave and vacation steps": `absence`, part "Setup".
-6. **Connect the board** only when the user starts the manager: Notion has an official MCP server
-   (`https://mcp.notion.com/mcp`); the user signs in.
+   - "Set up my projects in Notion" or "Add a project: <name>": `chat-manager`, file `references/notion.md`.
+6. **Connect Notion** only when the user starts the manager and wants the board there: its official MCP server is
+   `https://mcp.notion.com/mcp`; the user signs in. Then follow `chat-manager/references/notion.md`: projects page, task board,
+   knowledge base, a start page per project.
 
 Limits: change only the skills folder, plus the one instruction line if it is needed. Do not touch global settings, hooks or
-permissions. Do not start chats, create databases or send messages during setup.
+permissions. Do not start chats, create databases or send messages during setup; Notion is a separate request that comes after it.
 
 **Undo:** delete the copied folders and the added line.
 

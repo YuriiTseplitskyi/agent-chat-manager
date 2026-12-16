@@ -5,6 +5,7 @@ Fill every `<…>`, drop lines that do not apply, send the rest as the first mes
 ```
 Task <ID>: <title>
 Board: <link to the task>
+Project start page: <link>
 
 Background: <2-5 sentences: what this is part of, why now, what was already tried or ruled out>
 
@@ -20,7 +21,8 @@ How to answer:
 - You own this task's status on the board: In Progress, or Blocked with who or what it waits for. Clear it when resolved.
   When you need the user, set Blocker to "❗ <answer needed>"; when the work is complete, to "✅ Finished: <result>; close?".
   Tick Needs my decision for both. Never set Done or Cancelled.
-- Write only to your own task. Changes elsewhere go to the manager as a request.
+- Write only to your own task. You may add new IDEA and FIX rows. Changes elsewhere go to the manager as a request.
+- A fact that outlives this task: a new knowledge page, or a comment on the existing one. Do not edit existing knowledge pages.
 - Put results as a comment on the task: what was done with numbers, what was not done or not verified, links.
 - Report at once, without being asked, when you are done, blocked, have a question for the user, or something failed.
 - A question carries its context: what the thing is, what happens today, each option and its effect, your pick and why.

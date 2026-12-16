@@ -10,7 +10,10 @@
 | Registry | `<prefix>-chats.md` next to this file |
 | Board | <link; data source id if the tool needs one> |
 | Task kinds | `<APP>` project tasks, `IDEA` ideas, `FIX` bugs |
-| Knowledge pages | <link or "none"> |
+| Project value | <the project's name in the `Project` column> |
+| Start page | <link or "none"> |
+| Knowledge pages | <link or "none"; data source id> |
+| Chat group | <sidebar group for this project's chats, or "none"> |
 | Notify by | <push tool, desktop notification, or only this chat>; quiet hours <from-to> |
 
 ## Chat tools of this agent
