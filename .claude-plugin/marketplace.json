@@ -1,0 +1,11 @@
+{
+  "name": "agent-chat-manager",
+  "owner": { "name": "agent-chat-manager" },
+  "plugins": [
+    {
+      "name": "agent-chat-manager",
+      "source": "./",
+      "description": "Manager chat, task board and absence skills."
+    }
+  ]
+}

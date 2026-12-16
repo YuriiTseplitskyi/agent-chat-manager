@@ -1,0 +1,4 @@
+.agent-manager/
+.claude/
+.agents/
+__pycache__/
