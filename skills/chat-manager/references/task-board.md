@@ -87,7 +87,7 @@ a changed scope is a dated line under it.
 | the user's answer, choice, review or yes | `❗ <what is needed, at most 8 words>` | ticked | the question in one line | In Progress |
 | the user's word to close it | `✅ Finished: <result, at most 8 words>; close?` | ticked | `Close <ID>?` and what is not verified | In Progress |
 | someone or something else | one plain line: who or what | not ticked | empty | Blocked |
-| nothing: the user put it off | `Needs my decision: <why>`, such as `Needs my decision: paused until the trip` | not ticked | empty | as it was |
+| nothing: the user put it off | `Parked by the user: <why>`, such as `Parked by the user: after the trip` | not ticked | empty | Backlog, or Blocked if work had started |
 
 - The task chat sets these itself and reports to the manager at once. The manager checks: whenever it hears from a chat or reads one, it
   compares the chat's last message with the row and fixes what the chat missed, in the same turn.
@@ -97,6 +97,7 @@ a changed scope is a dated line under it.
 - **An open question dialog** in a chat is a ❗ too. Such a chat sends no report, and messages to it wait until the user answers in its
   window: tell the user so.
 - **Clearing ✅.** The user asks for more or a check fails: remove it, the work goes on.
+- **Parked:** no chat resumes it, also after a restart or a usage limit, until the user says so. Then clear the line.
 - **Unblocked:** clear the line; back to In Progress, or to Backlog if work never started.
 
 ## Closing
