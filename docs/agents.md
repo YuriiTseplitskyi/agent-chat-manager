@@ -26,13 +26,13 @@ and enterprise access remains.
 
 | Test | Claude Code 2.1.333 | Codex CLI 0.167.0-alpha |
 |---|---|---|
-| Empty folder, only the repository's path given: skills copied, check passed | pass | pass |
+| Empty folder, only the repository given: skills copied, check passed | pass (Git link) | pass (local path) |
 | New session: manager set up, board file, profile, registry and brief written | pass | pass |
 | Brief pasted into a second session: work done, report sent through the mailbox | pass | pass |
 | Third session asks for the status: report read, output checked, "close?" asked | pass | pass |
-| User closes the task | not tested | pass |
+| User closes the task | pass | pass |
 | Sick leave without stored steps: asks for them, sends nothing | pass | pass |
-| Sick leave with stored steps: full plan shown, waits for the yes | not tested | pass |
+| Sick leave with stored steps: full plan shown, waits for the yes | pass | pass |
 | Plugin install into an empty configuration folder | pass | not applicable |
 
 Windows 11, Python 3.14, one run each; files and answers were read after each run. Claude Code ran without the user's global

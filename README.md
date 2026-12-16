@@ -23,7 +23,7 @@ Templates: [task brief](skills/chat-manager/templates/brief.md), [project profil
 
 Give your agent the link to this repository and say:
 
-> Set this up for me.
+> Set this up for me, for this project only.
 
 It follows [SETUP.md](SETUP.md). Claude Code, Codex, Gemini CLI, Antigravity CLI, Cursor (now Grok Build) and any agent that
 reads Markdown files. What works where and what was tested: [docs/agents.md](docs/agents.md).
