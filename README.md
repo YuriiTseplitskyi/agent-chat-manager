@@ -23,13 +23,17 @@ Templates: [task brief](skills/chat-manager/templates/brief.md), [project profil
 
 ```
 Projects
-├── Tasks          one board: status, what waits for you, which chat does it
-├── Knowledge      facts, decisions and their reasons, handoffs, links
+├── Tasks                     every task, idea and bug of every project
+├── Knowledge                 facts, decisions and their reasons, links
 └── <Project>: Start here     key links, its open tasks, its knowledge
 ```
 
+The task board is the main part. Each task has an ID, a status, a link to its chat, and its results as comments. A view "Needs me" shows only
+what waits for you: ❗ a question to answer, ✅ finished work to close. Only you decide that a task is done, and what you change on the board by
+hand counts: [how the board works](skills/chat-manager/references/task-board.md).
+
 After the setup below, the agent builds it in an empty account and adds a project on one sentence ("Add a project: garden planner"):
-[how it is set up and used](skills/chat-manager/references/notion.md). Notion is optional; a local file works as the board.
+[setup and daily calls](skills/chat-manager/references/notion.md). Notion is optional; a local file works as the board.
 
 ## Connect it
 

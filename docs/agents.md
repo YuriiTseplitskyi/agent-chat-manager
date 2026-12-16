@@ -33,11 +33,13 @@ and enterprise access remains.
 | User closes the task | pass | pass |
 | Sick leave without stored steps: asks for them, sends nothing | pass | pass |
 | Sick leave with stored steps: full plan shown, waits for the yes | pass | pass |
+| Board rules on a local file: the user's own edits found and followed, a task closed, a task, an idea and a bug added | pass | not run |
 | Plugin install into an empty configuration folder | pass | not applicable |
 
 Windows 11, Python 3.14, one run each; files and answers were read after each run. Claude Code ran without the user's global
 instructions, connectors and memory. Codex ran with the user's normal configuration. `mailbox.py` has its own tests (`tests/`).
-These runs were made before the Notion setup and the board rules around it were added.
+The runs above the board-rules row were made before the Notion setup and the full board rules were added. In the board-rules run the manager ticked
+`Needs my decision` again after the user had cleared it; the rule was made clearer afterwards and not rerun.
 
 **Not tested:** Gemini CLI, Antigravity CLI, Cursor, Grok Build; macOS and Linux; everything in
 [references/notion.md](../skills/chat-manager/references/notion.md) (the databases from the schemas or the CSV, the views, the start page, adding a

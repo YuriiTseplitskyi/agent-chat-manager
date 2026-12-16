@@ -12,8 +12,7 @@ How the parts connect: the `Project` column has the same value in both databases
 The relation `Tasks` in Knowledge appears as `Knowledge` on the task. A task row links its chat. The project's
 instruction file links its start page, so every chat finds it.
 
-Exception: when other people must see one project's board but not the rest, that project gets its own database `Tasks: <Project>` with the same
-columns and views.
+If other people must see one project's tasks but not the rest, give that project its own board with the same columns and views.
 
 ## Set it up from an empty account
 
@@ -81,16 +80,31 @@ Before the first step:
    ```
 5. **First project.** Do "Add a project" from its step 3 (Start page) to its end. Its steps 1 and 2 are already done.
 
-Writing rows: fetch the data source first for the exact column names. The `ID` column is written as `userDefined:ID`, a date as
-`date:Created:start`, a checkbox as `__YES__` or `__NO__`.
-
 **By hand**, about the same result:
 
 1. Make a page `Projects`. Import [../templates/task-board.csv](../templates/task-board.csv) into it as `Tasks`, delete the example row,
    set the column types from [task-board.md](task-board.md), add the columns the file does not have (`Depends on`,
    `Last edited`) and the views above with Notion's filter and group menus.
 2. Add a database `Knowledge` with the columns and options above; `Tasks` is a two-way relation to the board.
-3. For each project add a page `<Project>: Start here` with the text below; type `/linked` to place each filtered view.
+3. For each project add a page `<Project>: Start here` with the text from "Add a project"; type `/linked` to place each filtered view.
+
+## Daily work with tasks
+
+The rules are in [task-board.md](task-board.md); these are the calls.
+
+| Need | Call |
+|---|---|
+| What waits for the user, what is open | `notion-query-data-sources`, mode `view`, the view's link |
+| Next ID | the same tool, mode `rows`, filter `Kind` = the prefix, only the ID column, all pages of the answer; take the highest number |
+| Add a task | `notion-create-pages` with the data source `<tasks>` as parent: columns as properties, the description as content |
+| Change fields | `notion-update-page`, command `update_properties` |
+| Add an artifact link or the `Result` | `notion-update-page`, command `insert_content`; never `replace_content` |
+| Post progress or a result | `notion-create-comment` on the task page |
+| Read answers of the user | `notion-fetch` of the task page and `notion-get-comments` |
+| Find the user's edits | mode `rows`, filter `Last edited` on or after the day of the last check; compare Status with the saved one |
+
+Fetch the data source once per session for the exact column names. `ID` is written as `userDefined:ID`, a date as `date:Updated:start`, a checkbox as
+`__YES__` or `__NO__`, a relation as a list of page links. Mode `sql` may be limited by the Notion plan; `rows` and `view` are enough.
 
 ## Add a project
 
@@ -113,12 +127,6 @@ the user objects; ask only for what you cannot propose. Keep the user's spelling
    | --- | --- | --- |
    | [<name>](<link>) | <code, documents, data, dashboard> | <date> |
 
-   ## Which source wins
-
-   1. The task page, for its own task.
-   2. Instruction files and skills, for rules.
-   3. Knowledge pages, for facts. The manager fixes a page that contradicts the two above.
-
    ## Open tasks
    ```
 
@@ -140,19 +148,11 @@ the user objects; ask only for what you cannot propose. Keep the user's spelling
 
 What belongs here and what belongs elsewhere: the table "Where things are written" in [SKILL.md](../SKILL.md).
 
-| Column | Content |
-|---|---|
-| Title | `<Project>: <topic>`, distinct words |
-| Project | the same value as on the board |
-| Type | Reference, Decision, Handoff (between phases), Links, Meeting, Experiment |
-| Summary | one line, at most 160 characters: which question the page answers |
-| Status | Current, Stale, Superseded, Archived |
-| Last verified | the day someone checked it against the real thing |
-| Source | where the fact comes from: link, file, task ID |
-| Tasks | the tasks it belongs to |
+Title is `<Project>: <topic>`. Summary is one line: which question the page answers. Last verified is the day someone checked it
+against the real thing. Source says where the fact comes from.
 
-**Read.** Filter the database by Project, choose by Title and Summary, then open the page. Nothing there: search, then the start page, then
-the tasks. A page marked Stale, or last verified over 60 days ago, is checked against the real thing before anyone relies on it.
+**Read.** Filter by Project, choose by Title and Summary, open the page. A page marked Stale, or last verified over 60 days ago, is checked against the
+real thing before anyone relies on it.
 
 **Write.**
 
@@ -163,6 +163,5 @@ the tasks. A page marked Stale, or last verified over 60 days ago, is checked ag
 - The manager keeps `Status` true; other chats say it in a comment. A fact found wrong and not yet fixed: `Stale`. A page replaced by a newer
   one: `Superseded`, with a link to the new page in its first line. No longer needed: `Archived`. Nothing is deleted.
 
-**Decisions.** One page per decision that steers later work: what was decided, when, the options, the reasons with their numbers, what would
-change it. The rule that follows from it is written in the instruction file or skill, and the page links to it. A reversed decision is
-Superseded by the new one, so the old reasons stay readable.
+**Decisions.** One page per decision that steers later work: what was decided, when, the options, the reasons with numbers, what would change
+it. The rule itself goes into the instruction file or skill. A reversed decision is Superseded by the new one.

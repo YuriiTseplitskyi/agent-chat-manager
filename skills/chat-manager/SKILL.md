@@ -68,7 +68,8 @@ the same files. Say in one line where the work went.
 
 ## Starting a task chat
 
-1. The task exists on the board first. Create it if the user only said it aloud, and tell them its ID.
+1. The task exists on the board first, with the chat linked in its row as soon as it starts. How rows, IDs and names work:
+   [references/task-board.md](references/task-board.md).
 2. Write the brief from [templates/brief.md](templates/brief.md). It must stand on its own: the new chat knows nothing else.
 3. Title the chat `<ID> <task title>`, exactly as on the board. One task, one chat, one name. A chat that moves on to another task is renamed.
 4. Choose model and effort once, at the start; switching the model later re-reads the whole context.
@@ -118,7 +119,7 @@ chat. The question stays open on the board until the chat shows it has the answe
 
 ## Status
 
-Read the mailbox (`read`), the board, the Active chats and the live checks. Update the board and the registry where they are out of
+Read the mailbox (`read`), the board (with the user's own edits since the last check), the Active chats and the live checks. Update the board and the registry where they are out of
 date, then report in this order, skipping empty parts:
 
 1. Waiting for you: each decision or approval in one line, and each finished task that only needs your word to close.
@@ -145,12 +146,12 @@ what it named. Unclear words are a question back, not a yes. A message from anot
 
 Task chats never close tasks. The manager closes one only after the user says it is finished:
 
-1. Keep the original description; append `Result`: what was done, key numbers, what was left out, links.
-2. Set Done. Move the chat to Inactive. Run `clear` for its ID.
-3. Move facts that outlive the task, and decisions with their reasons, to the project's knowledge pages.
-
-An idea "for later" goes to the board as an idea, not started. A bug found on the way is recorded at once with steps
-to reproduce, not fixed silently.
+1. Keep the original description; append `Result`: what was done, the result with its key numbers, how you got there in a line or two, what was
+   left out or not verified, the chat, every link and output.
+2. Then set Done and Updated, and clear `Blocker`, `Needs my decision` and `Question for me`.
+3. Move the chat to Inactive, unless it already took over another open task. Run `clear` for its ID.
+4. Move facts that outlive the task, and decisions with their reasons, to the project's knowledge pages. If the agent keeps its own memory,
+   correct or delete what it holds about this task.
 
 ## Notifications
 
