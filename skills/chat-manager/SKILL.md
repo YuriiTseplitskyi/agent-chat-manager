@@ -71,6 +71,9 @@ the same files. Say in one line where the work went.
 1. The task exists on the board first, with the chat linked in its row as soon as it starts. How rows, IDs and names work:
    [references/task-board.md](references/task-board.md).
 2. Write the brief from [templates/brief.md](templates/brief.md). It must stand on its own: the new chat knows nothing else.
+   Number its Done-when `D1`, `D2`, …, one checkable statement each; the chat's result ends with one evidence line per item. List what only
+   the user can give under "Needs from the user"; while one is open, the task is Blocked
+   ([references/task-board.md](references/task-board.md), "Creating a task").
 3. Title the chat `<ID> <task title>`, exactly as on the board. One task, one chat, one name. A chat that moves on to another task is renamed.
 4. Choose model and effort once, at the start; switching the model later re-reads the whole context.
 
@@ -106,8 +109,9 @@ the same files. Say in one line where the work went.
 The user should never have to open the task chat to check the report.
 
 1. Read the chat's whole result, not the last lines.
-2. List every fact: what was done with each number; what was not done, skipped, failed or not verified; warnings,
-   assumptions, deviations; open questions; outputs and links.
+2. List every fact: the `D1..Dn` lines with their marks (a missing line goes back to the chat); what was done with each
+   number; what was not done, skipped, failed or not verified; warnings, assumptions, deviations; open questions; outputs
+   and links.
 3. Write from the list. Shorten the wording, not the facts. Numbers stay exact.
 4. Check the draft against the list.
 5. Never raise certainty: "not verified" stays "not verified". Keep the chat's claims apart from what you checked.

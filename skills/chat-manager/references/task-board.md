@@ -47,8 +47,13 @@ a changed scope is a dated line under it.
 2. Look for a duplicate. There is one: merge into it and say so.
 3. **ID** = kind + the highest number of that kind + 1. Compare as numbers (10 comes after 9) and read the board right before adding. IDs are never
    reused.
-4. Fill Task, ID, Project, Kind, Status `Backlog` (`In Progress` when work starts now), Summary, Created, Updated. The description goes into the page.
-5. Tell the user the ID.
+4. Fill Task, ID, Project, Kind, Status `Backlog` (`In Progress` when work starts now), Summary, Created, Updated. The description goes into the page,
+   with "Done when" numbered `D1`, `D2`, …: one checkable statement each.
+5. Ask what only the user can give before the work can run: an access, a token or secret, a person or hardware, a go. Write each under
+   `Needs from the user` in the page, one line: what and where, never a secret value. While one is open, the task is Blocked with it in
+   Blocker, and no chat starts the part that needs it. When the user says it is done, clear the line and move the task on. Choices the
+   manager or the chat can make are not prerequisites.
+6. Tell the user the ID.
 
 | The user says or a chat finds | Row |
 |---|---|
@@ -91,6 +96,9 @@ a changed scope is a dated line under it.
 
 - The task chat sets these itself and reports to the manager at once. The manager checks: whenever it hears from a chat or reads one, it
   compares the chat's last message with the row and fixes what the chat missed, in the same turn.
+- **✅ needs evidence.** Set it only when the result has one line per Done-when item: `D1: pass | fail | not-verified - <evidence>`, where
+  evidence is a command and its outcome, a number, a link or a file, never "ok". A `fail` keeps the work going; `not-verified` items go into
+  Question for me. A missing line goes back to the chat before the ✅.
 - **❗ before ✅.** A finished task with an open question shows ❗ until it is answered.
 - **Clearing ❗.** Clear all three fields when the chat shows that it has the answer: its reply, its report or its next step. Sending the answer is
   not proof.
