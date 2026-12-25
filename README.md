@@ -48,6 +48,14 @@ Your data (profile, registry, absence steps) stays on your computer in `.agent-m
 
 Scheduled briefs, audits and time tracking are a separate repository, [agent-scheduled-tasks](https://github.com/YuriiTseplitskyi/agent-scheduled-tasks).
 
+## Test
+
+Python 3.10+, no packages to install:
+
+```
+python -m unittest discover tests
+```
+
 ## Licence
 
 [MIT](LICENSE)
